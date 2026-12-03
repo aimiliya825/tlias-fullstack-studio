@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tlias FullStack Studio · AI+JavaWeb 全链路实战学习平台</title>
+  <meta name="description" content="黑马程序员《AI+JavaWeb开发入门：Tlias教学管理系统项目实战》(BV1yGydYEE3H · 200集)交互式全栈学习平台：8大阶段16章精讲、4大互动实验室、AI编程工坊、全栈速查词典与闯关自测。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Cpath d='M14 20h36v7H36v21h-8V27H14z' fill='%236366f1'/%3E%3Ccircle cx='47' cy='43' r='7' fill='%2306b6d4'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="展开或收起目录" title="切换课程目录">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a href="#/home" class="brand" id="brandHomeLink">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="30" height="30">
+            <rect width="40" height="40" rx="10" fill="rgba(99,102,241,0.16)" stroke="rgba(99,102,241,0.55)" stroke-width="1.5"/>
+            <path d="M9 12h22v4.5H22.5V29h-5V16.5H9z" fill="#6366f1"/>
+            <circle cx="29" cy="26.5" r="4.5" fill="#06b6d4"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Tlias Studio</strong>
+          <small>AI + JavaWeb · 200集全栈通关</small>
+        </span>
+      </a>
+    </div>
+
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <button class="nav-pill active" data-view="home">全景与路线</button>
+      <button class="nav-pill" data-view="learn">系统课程</button>
+      <button class="nav-pill" data-view="feishu-hub">📚 讲义与急救站</button>
+      <button class="nav-pill" data-view="labs">⚡ 互动演练场</button>
+      <button class="nav-pill" data-view="ai-studio">🤖 AI 编程工坊</button>
+      <button class="nav-pill" data-view="reference">全栈速查</button>
+      <button class="nav-pill" data-view="quiz">闯关与面试</button>
+    </nav>
+
+    <div class="topbar-right">
+      <button class="search-trigger" id="searchTrigger" title="全局搜索 (Ctrl+K)">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>搜索章节、表结构、注解、面试题...</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      <div class="progress-chip" id="headerProgressChip" title="点击查看学习通关进度">
+        <div class="progress-ring-wrap">
+          <svg viewBox="0 0 36 36" width="24" height="24">
+            <circle cx="18" cy="18" r="15" fill="none" stroke="var(--border-strong)" stroke-width="3.2"/>
+            <circle id="headerProgressArc" cx="18" cy="18" r="15" fill="none" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="94.25" stroke-dashoffset="94.25" transform="rotate(-90 18 18)"/>
+          </svg>
+        </div>
+        <span id="headerProgressText">0/16</span>
+      </div>
+
+      <button class="icon-btn" id="themeToggleBtn" aria-label="切换明暗主题" title="切换明暗主题">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Shell -->
+  <div class="app-shell" id="appShell">
+    <!-- Left Course Sidebar (visible in learn view) -->
+    <aside class="sidebar" id="courseSidebar" aria-label="课程目录">
+      <div class="sidebar-header">
+        <div class="sidebar-title-row">
+          <span>200集精编 · 8阶16章</span>
+          <span class="badge badge-accent" id="sidebarPctBadge">0%</span>
+        </div>
+        <div class="sidebar-progress-bar">
+          <div class="sidebar-progress-fill" id="sidebarProgressFill" style="width:0%"></div>
+        </div>
+        <div class="sidebar-filter">
+          <input type="text" id="sidebarFilterInput" placeholder="筛选章节或知识点..." autocomplete="off" />
+        </div>
+      </div>
+      <div class="sidebar-body" id="sidebarNavTree"></div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Center Dynamic View -->
+    <main class="main-workspace" id="mainWorkspace">
+      <div id="viewContainer" class="view-container"></div>
+    </main>
+
+    <!-- Right On-This-Page TOC (visible in learn view on wide screens) -->
+    <aside class="toc-rail" id="tocRail" aria-label="本页目录">
+      <div class="toc-inner">
+        <div class="toc-title">本章知识大纲</div>
+        <nav class="toc-list" id="tocList"></nav>
+        <div class="toc-actions">
+          <button class="btn-subtle btn-full" id="tocBookmarkBtn">☆ 收藏重点章节</button>
+          <button class="btn-subtle btn-full" id="tocBackTopBtn">↑ 回到顶部</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Global Search Modal (Ctrl+K) -->
+  <div class="modal-overlay" id="searchModal" hidden aria-hidden="true">
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="全局搜索">
+      <div class="search-input-bar">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="globalSearchInput" placeholder="搜索：如 PageHelper、REQUIRES_NEW、emp_expr、JWT、ThreadLocal、el-upload、Docker..." autocomplete="off" />
+        <button class="kbd-close" id="searchCloseBtn">ESC</button>
+      </div>
+      <div class="search-tabs" id="searchFilterTabs">
+        <button class="search-tab active" data-scope="all">全部</button>
+        <button class="search-tab" data-scope="chapter">系统章节</button>
+        <button class="search-tab" data-scope="bug">报错急救</button>
+        <button class="search-tab" data-scope="table">数据库表</button>
+        <button class="search-tab" data-scope="ai">AI 提示词</button>
+        <button class="search-tab" data-scope="ref">速查词典</button>
+        <button class="search-tab" data-scope="interview">面试真题</button>
+      </div>
+      <div class="search-results" id="globalSearchResults"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Ordered Scripts (compatible with both HTTP server and direct file:// opening) -->
+  <script src="js/utils/storage.js"></script>
+  <script src="js/utils/highlighter.js"></script>
+  <script src="js/data/curriculum.js"></script>
+  <script src="js/data/chapters-part1.js"></script>
+  <script src="js/data/chapters-part2.js"></script>
+  <script src="js/data/chapters-part3.js"></script>
+  <script src="js/data/extras.js"></script>
+  <script src="js/data/plain-models.js"></script>
+  <script src="js/components/labs.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
