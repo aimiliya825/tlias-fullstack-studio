@@ -29,5 +29,6 @@ All browser scripts share `window.TLIAS` (compatible with both `http://127.0.0.1
 
 ## Editing Guidelines
 
+- **每次修改都提交一次 Git 仓库**：每次完成代码、配置或文档修改后，都必须立即将变更提交到本地 Git 仓库（`git add` + `git commit`），并撰写清晰的提交说明。除非用户明确要求，否则不要自动执行 `git push`。
 - When adding new `.js` or `.css` files, register them in `index.html` in dependency order and **restart `node server.mjs`** so its startup in-memory asset cache (`assetCache`) reloads the new files.
 - Keep explanations beginner-friendly: introduce new concepts with a concrete real-world analogy before presenting SpringBoot 3 (`jakarta.*`), MyBatis XML, or Vue 3 `<script setup>` code.
